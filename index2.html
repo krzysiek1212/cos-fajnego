@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Walentynka ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#container {
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 2.2em;
+    color: #d6336c;
+    margin-bottom: 20px;
+}
+
+img {
+    width: 220px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}
+
+button {
+    font-size: 1.5em;
+    padding: 15px 35px;
+    margin: 10px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    transition: transform 0.3s;
+}
+
+#no {
+    background: #adb5bd;
+    color: white;
+}
+
+#love {
+    font-size: 2.3em;
+    color: #ff3366;
+}
+
+.hearts {
+    position: fixed;
+    font-size: 2em;
+    animation: float 3s linear forwards;
+}
+
+@keyframes float {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-200px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=80">
+
+    <h1 id="question">
+        CHCESZ ZOSTAĆ MOJĄ WALENTYNKĄ HANIA?
+    </h1>
+
+    <button id="yes" onclick="yesClick()">TAK</button>
+    <button id="no" onclick="noClick()">NIE</button>
+</div>
+
+<!-- MUZYKA -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f8d1b9c7c.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let scale = 1;
+let texts = [
+    "Na pewno?",
+    "Serio nie?",
+    "Zastanów się 😳",
+    "Proszę 🥺",
+    "Ostatnia szansa ❤️"
+];
+let i = 0;
+
+function noClick() {
+    scale += 0.35;
+    document.getElementById("yes").style.transform = `scale(${scale})`;
+    document.getElementById("question").innerText = texts[i % texts.length];
+    i++;
+}
+
+function yesClick() {
+    document.getElementById("music").play();
+
+    document.getElementById("container").innerHTML = `
+        <div id="love">
+            ❤️❤️❤️<br>
+            Kocham cię moja walentynko<br><br>
+            Jesteś najpiękniejszą walentynką na świecie moje kochanie ♥️
+        </div>
+    `;
+
+    for (let i = 0; i < 30; i++) {
+        createHeart();
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "hearts";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
